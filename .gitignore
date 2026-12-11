@@ -1,0 +1,35 @@
+# Rust / Xous build output
+target/
+**/target/
+
+# Local emulator seed material
+eth-burner-seed.bin
+**/eth-burner-seed.bin
+
+# Local signing credentials and secrets
+signing/credentials/
+**/signing/credentials/
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.kdbx
+
+# Temporary logs, caches, and editor files
+*.log
+# Competition demo evidence logs are intentional artifacts
+!demo/artifacts/logs/
+!demo/artifacts/logs/*.log
+*.tmp
+*.swp
+*~
+__pycache__/
+*.pyc
+.DS_Store
+
+# Note: upstream public developer/test and emulator key fixtures under
+# xous-core/devkey/, xous-core/signing/*_ed25519_sk, and xous-core/emulation/
+# are intentionally preserved for build/test provenance. They are not
+# production secrets.

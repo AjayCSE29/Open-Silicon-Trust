@@ -1,0 +1,272 @@
+{
+  "extra_checks": [
+    {
+      "description": "Invalid event code 9 must produce no PC0 pulses and no PC2 gate",
+      "events": [
+        {
+          "code": 9,
+          "expected_gate_bursts": 0,
+          "expected_pulses": 0,
+          "name": "INVALID_UNSUPPORTED"
+        }
+      ],
+      "id": "invalid_event_code",
+      "max_cycles": 1000000
+    },
+    {
+      "description": "FIFO0 sequence 1,2,3,4,5,9 must produce ordered bursts and final idle",
+      "events": [
+        {
+          "code": 1,
+          "expected_gate_bursts": 1,
+          "expected_pulses": 1,
+          "name": "REQUEST_RECEIVED"
+        },
+        {
+          "code": 2,
+          "expected_gate_bursts": 1,
+          "expected_pulses": 2,
+          "name": "VALIDATION_REJECTED"
+        },
+        {
+          "code": 3,
+          "expected_gate_bursts": 1,
+          "expected_pulses": 3,
+          "name": "CHALLENGE_ISSUED"
+        },
+        {
+          "code": 4,
+          "expected_gate_bursts": 1,
+          "expected_pulses": 4,
+          "name": "REPLAY_REJECTED"
+        },
+        {
+          "code": 5,
+          "expected_gate_bursts": 1,
+          "expected_pulses": 5,
+          "name": "SIGNING_BLOCKED"
+        },
+        {
+          "code": 9,
+          "expected_gate_bursts": 0,
+          "expected_pulses": 0,
+          "name": "INVALID_UNSUPPORTED"
+        }
+      ],
+      "id": "event_sequence",
+      "max_cycles": 2000000
+    }
+  ],
+  "generated_at_utc": "unix:1797003087",
+  "limitations": [
+    "No Xous Keystore runtime execution, Keystore IPC, hardware TRNG runtime, physical Dabao execution, physical approval, or transaction signing is claimed.",
+    "The valid-request scenario uses a host test allowlist via Policy::new; the production TRUSTED_POLICY_CONFIG remains empty and fail-closed.",
+    "The challenge/replay scenario uses a deterministic host EntropySource; the ReplayState state machine is the real source implementation.",
+    "The signing-blocked scenario is source-inspection only because OPEN_SILICON_SIGNING_ENABLED is private to the Xous Keystore server and not host-callable.",
+    "The BIO component is an informational standalone diagnostic, not a Keystore-to-BIO event feed or authorization channel."
+  ],
+  "scenarios": [
+    {
+      "actual_result": {
+        "decode": "Ok",
+        "detail": "decode_sign_request=Ok; Policy::new(host test allowlist).validate=Ok; signing_hash computed; no signature produced",
+        "keystore_envelope": {
+          "capability_match": true,
+          "counter": 1,
+          "payload_len": 121,
+          "payload_match": true,
+          "status": "ok"
+        },
+        "policy": "Ok",
+        "policy_profile": "host test allowlist via Policy::new; production TRUSTED_POLICY_CONFIG remains empty",
+        "signature_produced": false,
+        "signing_hash": "da528256850e190b88348db4d09a3586d29cf0f3b746b4ff43a1804d11242b83",
+        "status": "ok"
+      },
+      "api": [
+        "signer_decoding::decode_sign_request",
+        "signer_policy::Policy::new",
+        "signer_policy::Policy::validate",
+        "signer_signing::signing_hash",
+        "keystore_api::checked_open_silicon_sign_request",
+        "keystore_api::open_silicon_sign_capability_matches"
+      ],
+      "decoded": {
+        "access_list_len": 0,
+        "authorization_list_len": 0,
+        "calldata_len": 0,
+        "chain_id": 11155111,
+        "derivation_path": "m/44'/60'/0'/0/0",
+        "gas_limit": 21000,
+        "gas_price_wei": null,
+        "max_fee_per_gas_wei": "20000000000",
+        "max_priority_fee_per_gas_wei": "1000000000",
+        "max_total_fee_wei": "420000000000000",
+        "nonce": 0,
+        "to": "0x1111111111111111111111111111111111111111",
+        "tx_type": "Eip1559",
+        "value_wei": "1000000000000000"
+      },
+      "description": "Valid structured ERC-4527 EIP-1559 request accepted by real decode and policy logic",
+      "events": [
+        {
+          "code": 1,
+          "expected_gate_bursts": 1,
+          "expected_pulses": 1,
+          "name": "REQUEST_RECEIVED"
+        }
+      ],
+      "evidence_kind": "runtime-api",
+      "id": "valid_request",
+      "max_cycles": 1000000,
+      "request_cbor_hex": "a601d82550abababababababababababababababab02583402f283aa36a780843b9aca008504a817c80082520894111111111111111111111111111111111111111187038d7ea4c6800080c003d9019104041a00aa36a705d90130a1018a182cf5183cf500f500f400f4076d4f535420686f73742064656d6f"
+    },
+    {
+      "actual_result": {
+        "detail": "decode_sign_request=CBOR decode error: invalid CBOR: Semantic(None, \"invalid type: break, expected non-break\")",
+        "status": "error"
+      },
+      "api": [
+        "signer_decoding::decode_sign_request"
+      ],
+      "description": "Malformed CBOR sign-request",
+      "events": [
+        {
+          "code": 2,
+          "expected_gate_bursts": 1,
+          "expected_pulses": 2,
+          "name": "VALIDATION_REJECTED"
+        }
+      ],
+      "evidence_kind": "runtime-api",
+      "id": "malformed_cbor",
+      "max_cycles": 1000000,
+      "request_cbor_hex": "ff0012"
+    },
+    {
+      "actual_result": {
+        "detail": "decode_sign_data=invalid transaction encoding: non-canonical transaction encoding",
+        "status": "error"
+      },
+      "api": [
+        "signer_decoding::decode_sign_data"
+      ],
+      "description": "Legacy RLP transaction with a trailing byte rejected as non-canonical",
+      "events": [
+        {
+          "code": 2,
+          "expected_gate_bursts": 1,
+          "expected_pulses": 2,
+          "name": "VALIDATION_REJECTED"
+        }
+      ],
+      "evidence_kind": "runtime-api",
+      "id": "noncanonical_tx",
+      "max_cycles": 1000000,
+      "request_sign_data_hex": "e7808504a817c800825208941111111111111111111111111111111111111111018083aa36a7808000"
+    },
+    {
+      "actual_result": {
+        "detail": "Policy::from_config(TRUSTED_POLICY_CONFIG).validate=RecipientNotAllowlisted",
+        "status": "error"
+      },
+      "api": [
+        "signer_decoding::decode_sign_request",
+        "signer_policy::Policy::from_config",
+        "signer_policy::Policy::validate"
+      ],
+      "description": "Valid transaction rejected by the production fail-closed policy (empty recipient allowlist)",
+      "events": [
+        {
+          "code": 2,
+          "expected_gate_bursts": 1,
+          "expected_pulses": 2,
+          "name": "VALIDATION_REJECTED"
+        }
+      ],
+      "evidence_kind": "runtime-api",
+      "id": "policy_rejection",
+      "max_cycles": 1000000,
+      "request_cbor_hex": "a601d82550abababababababababababababababab02583402f283aa36a780843b9aca008504a817c80082520894111111111111111111111111111111111111111187038d7ea4c6800080c003d9019104041a00aa36a705d90130a1018a182cf5183cf500f500f400f4076d4f535420686f73742064656d6f"
+    },
+    {
+      "actual_result": {
+        "detail": "issue_challenge=Ok; first consume=Ok; replay consume=Err(NoPendingChallenge)",
+        "status": "ok",
+        "steps": [
+          {
+            "challenge_len": 32,
+            "counter": 1,
+            "expires_at_ms": 31000,
+            "result": "Ok",
+            "step": "issue_challenge"
+          },
+          {
+            "result": "Ok",
+            "step": "consume_challenge"
+          },
+          {
+            "result": "NoPendingChallenge",
+            "step": "consume_challenge(same challenge again)"
+          }
+        ]
+      },
+      "api": [
+        "xous-core/services/keystore/src/platform/baosec/replay.rs::ReplayState::issue_challenge",
+        "xous-core/services/keystore/src/platform/baosec/replay.rs::ReplayState::consume_challenge"
+      ],
+      "description": "Real Keystore replay state: challenge issued, consumed once, then replayed",
+      "entropy_source": "deterministic host test source; real replay state machine",
+      "events": [
+        {
+          "code": 3,
+          "expected_gate_bursts": 1,
+          "expected_pulses": 3,
+          "name": "CHALLENGE_ISSUED"
+        },
+        {
+          "code": 4,
+          "expected_gate_bursts": 1,
+          "expected_pulses": 4,
+          "name": "REPLAY_REJECTED"
+        }
+      ],
+      "evidence_kind": "runtime-api",
+      "id": "challenge_replay_rejection",
+      "max_cycles": 1000000
+    },
+    {
+      "actual_result": {
+        "detail": "OPEN_SILICON_SIGNING_ENABLED is a private const bool = false in the Xous Keystore server; there is no host-callable runtime function for this gate",
+        "disabled_gate_present_in_source": true,
+        "runtime_keystore_executed": false,
+        "shared_status_constant": 5,
+        "shared_status_name": "NOT_READY",
+        "status": "source-inspection-only"
+      },
+      "api": [
+        "source inspection: xous-core/services/keystore/src/platform/baosec/server.rs"
+      ],
+      "description": "Keystore signing-disabled gate; no host-callable runtime API",
+      "events": [
+        {
+          "code": 5,
+          "expected_gate_bursts": 1,
+          "expected_pulses": 5,
+          "name": "SIGNING_BLOCKED"
+        }
+      ],
+      "evidence_kind": "source-inspection",
+      "id": "signing_blocked",
+      "limitation": "Source-inspection only. This does not claim Xous Keystore runtime execution or IPC.",
+      "max_cycles": 1000000
+    }
+  ],
+  "schema_version": 1,
+  "source_revisions": {
+    "bio-sim": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "boot1-installed-reference": "5397e1b48",
+    "ethereum-app": "9a9795e3b0904d1cfceb7b0b50b982ec540d7807",
+    "xous-core": "d1d4b9bca6300468f9c1392ec8696820c2778da8"
+  }
+}

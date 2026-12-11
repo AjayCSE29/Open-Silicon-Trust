@@ -1,0 +1,28 @@
+// SPDX-FileCopyrightText: 2026 Ethereum Foundation
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+import { Theme, UISize, Images } from "@ui/theme.slint";
+import { TR } from "i18n.slint";
+import { Wash } from "components/layout.slint";
+import { Router } from "gen/router.slint";
+import { Eth, HexLine, ShortAddress } from "eth.slint";
+import { Callbacks } from "callbacks.slint";
+import { VerifyAddress } from "verify-address.slint";
+import { CreateAccount } from "create-account.slint";
+import { ConnectAccount } from "connect-account.slint";
+import { EnterPassphrase } from "enter-passphrase.slint";
+import { Settings, SeedSourceKind } from "settings.slint";
+import { ImportSeed } from "import-seed.slint";
+import { SignTx, SignTxState, SignRequestKind, EthTxView, EthTypedDataView, EthMessageView } from "sign-tx.slint";
+
+export { Theme, Images, TR, Wash, Eth, HexLine, ShortAddress, Callbacks, VerifyAddress, CreateAccount, ConnectAccount, EnterPassphrase, Settings, SeedSourceKind, ImportSeed, SignTx, SignTxState, SignRequestKind, EthTxView, EthTypedDataView, EthMessageView }
+export * from "gen/exports.slint";
+
+export component AppWindow inherits Window {
+    title: "Ethereum";
+    preferred-width: UISize.screen-width;
+    preferred-height: UISize.screen-height;
+    background: Theme.palette-background;
+
+    Router { }
+}

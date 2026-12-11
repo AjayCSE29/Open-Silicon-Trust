@@ -1,0 +1,12 @@
+[package]
+name = "keystore-replay-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+signer-core = { path = "../../../../ethereum-app/common-eth-signer/crates/core" }
+signer-signing = { path = "../../../../ethereum-app/common-eth-signer/crates/signing" }
+sha2 = "0.10.8"
+subtle = { version = "2.4.1", default-features = false }
+zeroize = "1.7.0"

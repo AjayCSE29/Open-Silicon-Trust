@@ -1,0 +1,30 @@
+// SPDX-FileCopyrightText: 2025 Ethereum Foundation
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+export struct CreateSingleSigOptions {
+    label: string,
+    // BIP-44 account index, as a string (slint ints are i32, indices are u32).
+    index: string,
+}
+
+export enum CreateAccountState {
+    Idle,
+    Creating,
+    Success,
+    Error,
+}
+
+export global CreateAccount {
+    in property <CreateAccountState> state: CreateAccountState.Idle;
+
+    in property <string> new-account-id;
+
+    callback create-single-sig(CreateSingleSigOptions);
+
+    callback validate-new-label(string) -> string;
+    // Empty when the index is free; a warning message otherwise.
+    pure callback validate-new-index(string) -> string;
+    // The first unused index of the active wallet.
+    pure callback get-next-index() -> string;
+    callback update-account-name(account-id: string, name: string);
+}

@@ -1,0 +1,225 @@
+[
+  {
+    "id": "valid_request",
+    "kind": "scenario",
+    "event_codes": [
+      1
+    ],
+    "event_names": [
+      "REQUEST_RECEIVED"
+    ],
+    "expected_pulses": 1,
+    "observed_pulses": 1,
+    "expected_gate_bursts": 1,
+    "observed_gate_bursts": 1,
+    "bursts": [
+      1
+    ],
+    "final_pc0": 0,
+    "final_pc2": 0,
+    "exit_code": 0,
+    "fst": "bio-run/waveform/valid_request.fst",
+    "fst_sha256": "de4ca659f58fe90a18f727cdfa13288dd95da548bfcc6b4909fa55316bccf2a4",
+    "log": "artifacts/logs/valid_request.log",
+    "log_sha256": "afef648859c48eb2e9eace680abe7d364fb3b7b4a7d5fc7ef77fbfa710ba30a5",
+    "config": "bio-run/configs/valid_request.jsonc",
+    "config_sha256": "5babb91e57176fd2bcdac8ab7a6f2853e50b0e02d497a8cdee2192c82b36c48f"
+  },
+  {
+    "id": "malformed_cbor",
+    "kind": "scenario",
+    "event_codes": [
+      2
+    ],
+    "event_names": [
+      "VALIDATION_REJECTED"
+    ],
+    "expected_pulses": 2,
+    "observed_pulses": 2,
+    "expected_gate_bursts": 1,
+    "observed_gate_bursts": 1,
+    "bursts": [
+      2
+    ],
+    "final_pc0": 0,
+    "final_pc2": 0,
+    "exit_code": 0,
+    "fst": "bio-run/waveform/malformed_cbor.fst",
+    "fst_sha256": "f6e6ad4877675aa8af6c4f4539b8af23f1e979216e5b8e4a86fd9ccc39c72026",
+    "log": "artifacts/logs/malformed_cbor.log",
+    "log_sha256": "e2ce8acf1e756206902c83180a8726933e846e675a73385df824f1846927e614",
+    "config": "bio-run/configs/malformed_cbor.jsonc",
+    "config_sha256": "7539ffab02fa544c0653e0222a0455d08292571becec08cd0ae91273a0556621"
+  },
+  {
+    "id": "noncanonical_tx",
+    "kind": "scenario",
+    "event_codes": [
+      2
+    ],
+    "event_names": [
+      "VALIDATION_REJECTED"
+    ],
+    "expected_pulses": 2,
+    "observed_pulses": 2,
+    "expected_gate_bursts": 1,
+    "observed_gate_bursts": 1,
+    "bursts": [
+      2
+    ],
+    "final_pc0": 0,
+    "final_pc2": 0,
+    "exit_code": 0,
+    "fst": "bio-run/waveform/noncanonical_tx.fst",
+    "fst_sha256": "e516ebc3c8a04fe1cb3563fcad851274b585bf105afe349d31ec9c793633a7b7",
+    "log": "artifacts/logs/noncanonical_tx.log",
+    "log_sha256": "943867cc19e44551d83c7e7a146e7ab2d69334bd5f0c970db29f366732dd74d4",
+    "config": "bio-run/configs/noncanonical_tx.jsonc",
+    "config_sha256": "d7ffe08cc2df64699cfbc8310eb4a839dff7a7c391cee6121ac4045d29ac4e5f"
+  },
+  {
+    "id": "policy_rejection",
+    "kind": "scenario",
+    "event_codes": [
+      2
+    ],
+    "event_names": [
+      "VALIDATION_REJECTED"
+    ],
+    "expected_pulses": 2,
+    "observed_pulses": 2,
+    "expected_gate_bursts": 1,
+    "observed_gate_bursts": 1,
+    "bursts": [
+      2
+    ],
+    "final_pc0": 0,
+    "final_pc2": 0,
+    "exit_code": 0,
+    "fst": "bio-run/waveform/policy_rejection.fst",
+    "fst_sha256": "5bbce3fd70fd8c4d3427ce8559f0133829afc71cf58bb79996c0c5ac0a6ed500",
+    "log": "artifacts/logs/policy_rejection.log",
+    "log_sha256": "4534b90e457be602ec19ee2e1bc896256860890822daf6ae7d8406d0998333db",
+    "config": "bio-run/configs/policy_rejection.jsonc",
+    "config_sha256": "597ae64598773317059dd181b13e033a815499e4060cd2c1c793eb16f3493393"
+  },
+  {
+    "id": "challenge_replay_rejection",
+    "kind": "scenario",
+    "event_codes": [
+      3,
+      4
+    ],
+    "event_names": [
+      "CHALLENGE_ISSUED",
+      "REPLAY_REJECTED"
+    ],
+    "expected_pulses": 7,
+    "observed_pulses": 7,
+    "expected_gate_bursts": 2,
+    "observed_gate_bursts": 2,
+    "bursts": [
+      3,
+      4
+    ],
+    "final_pc0": 0,
+    "final_pc2": 0,
+    "exit_code": 0,
+    "fst": "bio-run/waveform/challenge_replay_rejection.fst",
+    "fst_sha256": "0734f72ba3ceb246c0049afbbafe0b8e72811c82aa2bc19b6ce22896104af00e",
+    "log": "artifacts/logs/challenge_replay_rejection.log",
+    "log_sha256": "45aa2d353e24152919548917d0740d3ba9eea1dd22afb381858697c1067ae42e",
+    "config": "bio-run/configs/challenge_replay_rejection.jsonc",
+    "config_sha256": "446a4a70ebf60eb3822ad61e974f6446dd328379f7e835365c9b28e1f78611de"
+  },
+  {
+    "id": "signing_blocked",
+    "kind": "scenario",
+    "event_codes": [
+      5
+    ],
+    "event_names": [
+      "SIGNING_BLOCKED"
+    ],
+    "expected_pulses": 5,
+    "observed_pulses": 5,
+    "expected_gate_bursts": 1,
+    "observed_gate_bursts": 1,
+    "bursts": [
+      5
+    ],
+    "final_pc0": 0,
+    "final_pc2": 0,
+    "exit_code": 0,
+    "fst": "bio-run/waveform/signing_blocked.fst",
+    "fst_sha256": "0b29a92e3a6720474d761720039dde4005a10fe8e8f1ceb6e1b49b629dd11f12",
+    "log": "artifacts/logs/signing_blocked.log",
+    "log_sha256": "9a5176e820871b0595b9e104a1a0d7b96315aeea3ae093b70b429e51f5e33d48",
+    "config": "bio-run/configs/signing_blocked.jsonc",
+    "config_sha256": "a19a33cddb374bfbf08201fc67445f607b72b8688a0ced99b88f05b8b53f38e0"
+  },
+  {
+    "id": "invalid_event_code",
+    "kind": "extra_check",
+    "event_codes": [
+      9
+    ],
+    "event_names": [
+      "INVALID_UNSUPPORTED"
+    ],
+    "expected_pulses": 0,
+    "observed_pulses": 0,
+    "expected_gate_bursts": 0,
+    "observed_gate_bursts": 0,
+    "bursts": [],
+    "final_pc0": 0,
+    "final_pc2": 0,
+    "exit_code": 0,
+    "fst": "bio-run/waveform/invalid_event_code.fst",
+    "fst_sha256": "8ad4fefa906b36159bef3750a724efff7c868caee5b4786519ef7e15be4db69f",
+    "log": "artifacts/logs/invalid_event_code.log",
+    "log_sha256": "84e362011a4d03684daf3e3969fd729b709afc8af0647d720f559731cb287255",
+    "config": "bio-run/configs/invalid_event_code.jsonc",
+    "config_sha256": "5ac0921e2a87e36e5a351bfd6005f0fe19086302e2700cf6fdbfb2f60b9e9966"
+  },
+  {
+    "id": "event_sequence",
+    "kind": "extra_check",
+    "event_codes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      9
+    ],
+    "event_names": [
+      "REQUEST_RECEIVED",
+      "VALIDATION_REJECTED",
+      "CHALLENGE_ISSUED",
+      "REPLAY_REJECTED",
+      "SIGNING_BLOCKED",
+      "INVALID_UNSUPPORTED"
+    ],
+    "expected_pulses": 15,
+    "observed_pulses": 15,
+    "expected_gate_bursts": 5,
+    "observed_gate_bursts": 5,
+    "bursts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_pc0": 0,
+    "final_pc2": 0,
+    "exit_code": 0,
+    "fst": "bio-run/waveform/event_sequence.fst",
+    "fst_sha256": "c5220d87ca7e0fdfe007cc39516493b3a5786cc1b9c8d5f913f02212cd1253d4",
+    "log": "artifacts/logs/event_sequence.log",
+    "log_sha256": "2b0286e2f83b5dc91383d10780329a5446f7178193299879a9a87003c7bfdb36",
+    "config": "bio-run/configs/event_sequence.jsonc",
+    "config_sha256": "ee6f698977ebc6dc2e048b33285b25dd1e0e7483ddc9f43ec8fb895f22bdf384"
+  }
+]

@@ -1,0 +1,9 @@
+[package]
+name = "signer-policy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared Ethereum transaction authorization policy"
+
+[dependencies]
+signer-core.workspace = true

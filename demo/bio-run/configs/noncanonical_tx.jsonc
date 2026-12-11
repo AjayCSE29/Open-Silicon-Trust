@@ -1,0 +1,46 @@
+{
+  "fclk_mhz": 350,
+  "commands": [
+    {
+      "cmd": "load",
+      "core": 0,
+      "bin": "bin/ost_event_fifo0.bin"
+    },
+    {
+      "cmd": "clock",
+      "core": 0,
+      "style": "frac",
+      "freq_hz": 10000000
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_out",
+      "bit": 16
+    },
+    {
+      "cmd": "monitor",
+      "signal": "gpio_out",
+      "bit": 18
+    },
+    {
+      "cmd": "start",
+      "cores": [
+        0
+      ],
+      "restart": true
+    },
+    {
+      "cmd": "fifo_write",
+      "bank": 0,
+      "value": 2
+    },
+    {
+      "cmd": "run",
+      "max_cycles": 1000000,
+      "stop_on_trap": true
+    }
+  ],
+  "trace": {
+    "file": "waveform/noncanonical_tx.fst"
+  }
+}

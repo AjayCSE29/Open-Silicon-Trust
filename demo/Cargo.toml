@@ -1,0 +1,28 @@
+[package]
+name = "ost-integrated-demo"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Host-only Open Silicon Trust signer validation -> BIO RTL demonstration"
+
+[dependencies]
+signer-core = { path = "../ethereum-app/common-eth-signer/crates/core" }
+signer-decoding = { path = "../ethereum-app/common-eth-signer/crates/decoding" }
+signer-policy = { path = "../ethereum-app/common-eth-signer/crates/policy" }
+signer-signing = { path = "../ethereum-app/common-eth-signer/crates/signing" }
+keystore-api = { path = "../xous-core/libs/keystore-api", features = ["open-silicon-trust"] }
+
+alloy-consensus = "1"
+alloy-primitives = "1"
+alloy-rlp = "0.3"
+ciborium = "0.2"
+hex = "0.4"
+serde_json = "1"
+rkyv = "0.8.8"
+subtle = "2.4.1"
+zeroize = "1.7"
+sha2 = "0.10"
+
+[profile.release]
+debug = 0
+strip = true

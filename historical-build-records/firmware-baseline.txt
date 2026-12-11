@@ -1,0 +1,22 @@
+PROJECT: DABAO - Open Silicon Trust
+BUILD DATE: 2026-11-10T21:53:12+05:30
+
+XOUS COMMIT:
+d1d4b9bca6300468f9c1392ec8696820c2778da8
+
+ETHEREUM APP COMMIT:
+9a9795e3b0904d1cfceb7b0b50b982ec540d7807
+
+RUST:
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+cargo 1.99.1 (5f94df478 2026-08-27)
+
+FIRMWARE SIZES:
+target/riscv32imac-unknown-xous-elf/release/loader.uf2 242176 bytes
+target/riscv32imac-unknown-xous-elf/release/xous.uf2 2319872 bytes
+target/riscv32imac-unknown-xous-elf/release/apps.uf2 1295872 bytes
+
+SHA256:
+348cdc226ff5f2a93dc08c619ae95542eb0e199293cba91ae7d7c455dfcd33e7  target/riscv32imac-unknown-xous-elf/release/loader.uf2
+dc8b431bef79f089828cb720ba936af224913ba21f6c728421580ab8693d8464  target/riscv32imac-unknown-xous-elf/release/xous.uf2
+384be3cb33962bb3cf938763f0ea1718857d4d1b8f6b125855f9b428d67f317a  target/riscv32imac-unknown-xous-elf/release/apps.uf2

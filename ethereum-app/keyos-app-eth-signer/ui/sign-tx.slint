@@ -1,0 +1,90 @@
+// SPDX-FileCopyrightText: 2026 Ethereum Foundation
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+import { Navigate } from "gen/navigate.slint";
+
+export enum SignTxState {
+    Idle,
+    Verifying,
+    Sign,
+    Signing,
+    Success,
+    Error,
+}
+
+// A decoded eth-sign-request transaction, pre-formatted by Rust.
+export struct EthTxView {
+    from: string,
+    to: string,
+    // False for contract creation, where `to` is a plain label.
+    to-is-address: bool,
+    // The chain id the signature commits to, as a number; empty for a
+    // pre-EIP-155 transaction, which `replay-protected` flags.
+    chain-id: string,
+    replay-protected: bool,
+    // The chain's name when this app knows it, else empty.
+    network: string,
+    // Decimal ETH without the unit ("0.25"), and the exact same value in wei,
+    // digits grouped ("250 000 000 000 000 000"); empty if it could not be
+    // derived.
+    amount: string,
+    amount-wei: string,
+    // Decimal ETH, and the exact value in gwei.
+    max-fees: string,
+    max-fees-gwei: string,
+    tx-type: string,
+    origin: string,
+    has-data: bool,
+    // ERC-8213 calldata digest (0x…), empty without data.
+    data-digest: string,
+}
+
+// A decoded eth-sign-request EIP-712 typed-data message, pre-formatted by
+// Rust, with the three ERC-8213 hashes.
+export struct EthTypedDataView {
+    // Pretty-printed JSON of the typed data.
+    json: string,
+    eip712-digest: string,
+    domain-hash: string,
+    message-hash: string,
+    origin: string,
+}
+
+// A decoded eth-sign-request EIP-191 personal message.
+export struct EthMessageView {
+    // The message text, or its hex encoding when not displayable.
+    text: string,
+    // False when the raw bytes are not cleanly displayable (shown as hex,
+    // with a warning).
+    displayable: bool,
+    // ERC-8213 EIP-191 Digest (0x…).
+    eip191-digest: string,
+    origin: string,
+}
+
+export enum SignRequestKind {
+    Transaction,
+    TypedData,
+    Message,
+}
+
+export global SignTx {
+    in property <SignTxState> state;
+    // Which confirmation layout the sign page shows.
+    in property <SignRequestKind> kind;
+    in property <EthTxView> pending-tx;
+    in property <EthTypedDataView> pending-typed-data;
+    in property <EthMessageView> pending-message;
+    // Shown on the error page (invalid QR, unsupported type, wrong key, ...).
+    in property <string> error-message;
+    // Single-part "ur:eth-signature/..." shown as a QR after signing.
+    in property <string> signature-ur;
+
+    callback cancel-signing();
+    callback sign-tx();
+
+    public function done() {
+        self.cancel-signing();
+        Navigate.backward();
+    }
+}

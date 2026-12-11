@@ -1,0 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Ethereum Foundation
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+export global ConnectAccount {
+    // The single-part "ur:crypto-hdkey/..." (ERC-4527) encoding of the
+    // account's extended public key, rendered as a QR by the connect page.
+    pure callback export-account-qr(account-id: string) -> string;
+}
